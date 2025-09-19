@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="EmployeeProjectAnalyzer.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Employee Project Analyzer">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+
+            <Label x:Name="TitleLabel" 
+                   Text="Employee Project Collaboration Analyzer"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Select a CSV file to analyze employee collaborations"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Button x:Name="SelectFileBtn"
+                    Text="Select CSV File &amp; Analyze"
+                    FontSize="18"
+                    BackgroundColor="#007ACC"
+                    TextColor="White"
+                    Clicked="OnSelectFileClicked" />
+
+            <Label x:Name="StatusLabel"
+                   Text=""
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="Red" />
+
+            <Border BackgroundColor="LightBlue" 
+                    Padding="15"
+                    x:Name="ResultFrame"
+                    IsVisible="False">
+                <VerticalStackLayout>
+                    <Label x:Name="ResultLabel"
+                           FontSize="16"
+                           TextColor="DarkBlue" />
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView x:Name="ResultsGrid"
+                            ItemsSource="{Binding CollaborationResults}"
+                            IsVisible="False"
+                            BackgroundColor="White">
+                <CollectionView.Header>
+                    <Grid BackgroundColor="#007ACC" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Column="0" Text="Employee ID #1" 
+                               FontAttributes="Bold" TextColor="White" 
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="1" Text="Employee ID #2" 
+                               FontAttributes="Bold" TextColor="White" 
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="Project ID" 
+                               FontAttributes="Bold" TextColor="White" 
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="3" Text="Days Together" 
+                               FontAttributes="Bold" TextColor="White" 
+                               HorizontalTextAlignment="Center" />
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" BackgroundColor="White">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="{Binding EmployeeID1}" 
+                                   HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="1" Text="{Binding EmployeeID2}" 
+                                   HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="2" Text="{Binding ProjectID}" 
+                                   HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="3" Text="{Binding DaysWorkedTogether}" 
+                                   HorizontalTextAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
